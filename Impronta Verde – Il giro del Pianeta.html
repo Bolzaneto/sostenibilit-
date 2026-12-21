@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Impronta Verde – Il giro del Pianeta</title>
+<meta name="claude:search" content="Gioco da tavolo digitale in stile gioco dell’oca sull’impatto ambientale, per la scuola secondaria di primo grado. Le squadre tirano il dado, muovono le pedine e fanno scelte che cambiano le barre del Pianeta comune. Al centro un orologio avanza verso la mezzanotte, ispirato al Climate Clock. Ha carte imprevisto, quiz e schede con fonti.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9f2ef;--pan:#fff;--ink:#12303a;--mut:#4d6a72;--acc:#1f8a70;--warn:#d9503a;--sun:#c88a00;--line:#b9d2cc;--cell:#f7fbfa;--blu:#3b7fc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1b2e;--pan:#14263f;--ink:#e8f1f5;--mut:#9fb6c2;--acc:#5fd0b0;--warn:#ff7a62;--sun:#f6c94c;--line:#2a4361;--cell:#182d49;--blu:#6aa8e8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1b2e;--pan:#14263f;--ink:#e8f1f5;--mut:#9fb6c2;--acc:#5fd0b0;--warn:#ff7a62;--sun:#f6c94c;--line:#2a4361;--cell:#182d49;--blu:#6aa8e8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Verdana,Trebuchet MS,sans-serif}
+h1{font-size:1.25rem;margin:.6rem 1rem 0}h2{margin:.2rem 0 .6rem;font-size:1.3rem}
+main{display:grid;gap:1rem;padding:.6rem 1rem 1rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}}
+.board{display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr);gap:4px;aspect-ratio:1;width:100%;max-width:min(100%,88vh)}
+.cell{background:var(--cell);border:1px solid var(--line);border-bottom:5px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(.9rem,2.6vw,1.7rem);position:relative;min-width:0}
+.cell small{font-size:clamp(.5rem,1.3vw,.75rem);color:var(--mut)}
+.cell[data-t=s]{border-bottom-color:var(--acc)}.cell[data-t=i]{border-bottom-color:var(--warn)}.cell[data-t=q]{border-bottom-color:var(--sun)}.cell[data-t=a]{border-bottom-color:var(--blu)}.cell[data-t=x]{border-bottom-color:#888}.cell[data-t=b]{border-bottom-color:#4caf50}
+.tk{position:absolute;inset:auto 0 0 0;text-align:center;font-size:clamp(.9rem,2.8vw,1.6rem);line-height:1}
+.clock{grid-area:2/2/7/7;background:var(--pan);border:1px solid var(--line);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2%;min-width:0}
+.clock svg{width:62%;max-height:62%}.hd{transform-origin:100px 100px;transition:transform 1.2s ease-in-out}
+.clock b{font-size:clamp(1rem,3.4vw,2rem)}.clock p{margin:.1rem 0;font-size:clamp(.6rem,1.5vw,.85rem);color:var(--mut)}.clock a{color:var(--blu)}
+.pn{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.br{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem;align-items:center;margin:.35rem 0}
+.tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.tr i{display:block;height:100%;background:var(--acc);transition:width .6s}.tr i.lo{background:var(--warn)}
+.tm{display:flex;justify-content:space-between;padding:.35rem .5rem;border-radius:8px;border:2px solid transparent}.tm.on{border-color:var(--acc);background:var(--cell)}
+button{font:inherit;cursor:pointer;border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:.7rem 1rem;min-height:48px}
+:root:not([data-theme=light]) button{color:#06231b}
+button.o{background:var(--pan);color:var(--ink);text-align:left;display:block;width:100%;margin:.4rem 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}button:disabled{opacity:.5}
+#r{width:100%;font-size:1.15rem}#d{font-size:3rem;text-align:center;line-height:1}
+#m{position:fixed;inset:0;background:rgba(5,15,25,.7);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:5}#m[hidden]{display:none}
+.c{background:var(--pan);border-radius:14px;padding:1.2rem;max-width:620px;width:100%;max-height:90vh;overflow:auto}
+.ch{display:inline-block;padding:.15rem .6rem;border-radius:99px;margin:.1rem;font-weight:bold}.ch.u{background:#c9f0dc;color:#0b4a2e}.ch.d{background:#ffd8d0;color:#7a1e0d}
+.f{border-left:4px solid var(--blu);padding:.1rem .8rem;margin:.8rem 0;color:var(--ink)}.f em{color:var(--mut);font-size:.85rem}
+.note{font-size:.8rem;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.hd,.tr i{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+body{font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif;font-size:17px;background:linear-gradient(#a8e1ff,#e8fbea 65%) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 140px 40px at 12% 14%,#fff 60%,transparent 62%),radial-gradient(ellipse 200px 50px at 78% 9%,#fff 60%,transparent 62%),radial-gradient(ellipse 160px 40px at 92% 55%,#fff9 60%,transparent 62%);opacity:.8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:linear-gradient(#0b1530,#17375f) fixed}:root:not([data-theme=light]) body::before{opacity:.07}}
+:root[data-theme=dark] body{background:linear-gradient(#0b1530,#17375f) fixed}
+main,h1{position:relative}
+h1{margin:0;padding:.8rem 1.2rem;font-size:clamp(1.5rem,4vw,2.6rem);color:#fff;background:linear-gradient(90deg,#17b890,#3b82f6,#8b5cf6);border-radius:0 0 28px 28px;box-shadow:0 6px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.2)}
+h1 span{font-size:.55em;font-weight:400;margin-left:.5rem;opacity:.95}
+h2{font-weight:700}
+.board{padding:12px;gap:6px;background:radial-gradient(circle at 20% 15%,#8be28f,#4fbf6b);border:6px solid #fff;border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.cell{border:none;border-radius:16px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);text-shadow:0 2px 0 rgba(0,0,0,.2);font-weight:700}
+.cell small{color:#fff;font-weight:600}
+.cell[data-t=st]{background:#7c5cff}.cell[data-t=s]{background:#22b573}.cell[data-t=i]{background:#ff6b57}.cell[data-t=q]{background:#f5b700}.cell[data-t=a]{background:#3b9ff0}.cell[data-t=x]{background:#7d8aa0}.cell[data-t=b]{background:#8bc934}
+.tk{inset:auto 0 -12px 0;display:flex;justify-content:center;z-index:2}
+.pw{display:inline-grid;place-items:center;width:clamp(24px,4.4vw,42px);aspect-ratio:1;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.3);font-style:normal;font-size:clamp(.85rem,2.5vw,1.5rem);margin:0 -5px;text-shadow:none;animation:hop .5s}
+@keyframes hop{0%{transform:translateY(-16px)}60%{transform:translateY(3px)}100%{transform:none}}
+.clock{background:radial-gradient(circle,#fff 55%,#d8f1ff);border:8px solid #fff;box-shadow:0 0 0 6px #3b82f6,0 10px 0 6px rgba(0,0,0,.2);color:#12303a}
+.clock p{color:#44606a}.clock a{color:#1f6fd0}.clock b{color:#c23a22}
+.hd{stroke:#12303a}.hd+.hd{stroke:#e5483a}.clock circle{fill:#e5483a}
+.pn{border:4px solid #fff;border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.br{margin:.5rem 0}.br:nth-of-type(1){--bc:#3b9ff0}.br:nth-of-type(2){--bc:#2e6fe0}.br:nth-of-type(3){--bc:#22b573}.br:nth-of-type(4){--bc:#f59e0b}
+.tr{height:20px;border-radius:12px}.tr i{background:var(--bc,var(--acc));border-radius:12px}
+.tm{border-radius:14px;border-left:12px solid var(--c);background:var(--cell);margin:.3rem 0;font-weight:600}.tm.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c);transform:scale(1.03)}
+button,:root:not([data-theme=light]) button{color:#fff;background:linear-gradient(#34d399,#16a870);border:none;border-radius:16px;box-shadow:0 6px 0 #0d7a52;font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.2);transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #0d7a52}
+:root button.o,:root:not([data-theme=light]) button.o{background:var(--pan);color:var(--ink);text-shadow:none;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:600}
+.o:hover{border-color:var(--acc)}
+#r{background:linear-gradient(#ff9f43,#f46b1c);box-shadow:0 6px 0 #b34a0e}
+#d{background:#fff;color:#222;width:96px;height:96px;display:grid;place-items:center;font-size:4rem;margin:.6rem auto;border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.c{border:5px solid #fff;border-top:14px solid #8b5cf6;border-radius:28px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.clock svg{width:74%;max-height:68%}
+.clock.ok{background:radial-gradient(circle,#fff 50%,#d5f5e3);box-shadow:0 0 0 6px #22b573,0 10px 0 6px rgba(0,0,0,.2)}
+.clock.warm{background:radial-gradient(circle,#fff 50%,#ffe7b8);box-shadow:0 0 0 6px #f5a623,0 10px 0 6px rgba(0,0,0,.2)}
+.clock.hot{background:radial-gradient(circle,#fff 45%,#ffc7bd);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px #e5483a,0 0 18px 6px #e5483a88}50%{box-shadow:0 0 0 6px #e5483a,0 0 46px 18px #e5483acc}}
+.big{font-size:clamp(1.8rem,6vw,3.6rem);font-weight:700;line-height:1;color:#c23a22}.big small{font-size:.35em;font-weight:600}
+@media(max-width:600px){.clock p{display:none}.clock svg{width:66%}}
+main{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:.5rem .6rem 1rem}
+h1{padding:.45rem 1.2rem}
+.pn{order:-1;width:100%;max-width:1200px;display:grid;grid-template-columns:1.3fr 1.2fr auto;gap:.5rem 1.2rem;align-items:center;padding:.5rem 1rem;border-radius:22px}
+.g1 h2,.g2 h2{font-size:1rem;margin:0 0 .2rem}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1rem}
+.br{margin:.1rem 0}.tr{height:16px}
+.tms{display:flex;flex-wrap:wrap;gap:.4rem}.tm{margin:0;padding:.15rem .6rem;gap:.6rem}
+.g3{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap}.g3 p{margin:0}
+.g3 .note{flex-basis:100%;text-align:center}
+#d{width:72px;height:72px;font-size:3rem;margin:0}.g3 #r{width:auto;padding:.7rem 1.4rem;font-size:1.05rem}
+.board{width:min(100%,calc(100vh - 230px));min-width:min(100%,320px);max-width:none;margin:0 auto}
+.cell{font-size:clamp(1rem,min(2.6vw,3.6vh),2.4rem)}.cell small{font-size:clamp(.55rem,min(1.3vw,1.8vh),1rem)}
+.pw{width:clamp(24px,min(4.4vw,6vh),56px);font-size:clamp(.85rem,min(2.5vw,3.6vh),2rem)}
+.big{font-size:clamp(1.8rem,min(6vw,8vh),4.2rem)}
+@media(max-width:860px){.pn{grid-template-columns:1fr}.board{width:100%}}
+.board{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));aspect-ratio:1/1;height:auto;width:min(100%,calc(100vh - 230px),980px)}
+.cell{min-height:0;overflow:visible}
+.clock{aspect-ratio:1/1;width:100%;align-self:center;justify-self:center;min-width:0;min-height:0;overflow:hidden}
+@media(max-width:860px){.board{width:100%}}
+@media(prefers-reduced-motion:reduce){.c,.pw,.clock{animation:none}}
+</style></head><body>
+<h1>🌍 Impronta Verde <span>Il giro del Pianeta</span></h1>
+<main>
+<div class="board" id="bd" aria-label="Tabellone di gioco"></div>
+<aside class="pn" id="pn"></aside>
+</main>
+<div id="m" role="dialog" aria-modal="true" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),F="⚀⚁⚂⚃⚄⚅",
+B=[["Aria","🌫️"],["Acqua","💧"],["Natura","🌳"],["Clima","🌡️"]],
+T="st s q i s b a s i q x s b a s i q s x s i q s b".split(" "),
+ICO={st:"🏁",s:"🔀",i:"⚡",q:"❓",a:"🌫️",b:"🌱",x:"🏭"},
+LAB={st:"Via",s:"Scelta",i:"Imprevisto",q:"Quiz",a:"Aria",b:"Pratiche",x:"Smog"},
+S=[
+{q:"Piove e devi andare a scuola. Come ci vai?",o:[["In auto con un genitore",[-1,0,0,-1],0],["In autobus",[1,0,0,0],1],["A piedi con l’ombrello",[1,0,0,1],2]],f:"Il trasporto su strada è una delle principali fonti di CO₂ e di inquinanti dell’aria nelle città europee.",s:"Agenzia Europea dell’Ambiente"},
+{q:"È l’ora della merenda. Cosa scegli?",o:[["Snack in plastica monouso",[0,0,-1,-1],0],["Frutta di stagione",[0,0,0,1],1],["Pane e borraccia da casa",[0,1,1,1],2]],f:"Gli imballaggi monouso diventano rifiuti: nella gerarchia UE dei rifiuti la prevenzione viene prima del riciclo.",s:"Direttiva UE sui rifiuti"},
+{q:"Fai la doccia. Quanto dura?",o:[["20 minuti con acqua calda",[0,-1,0,-1],0],["5 minuti",[0,1,0,0],1],["Chiudi il rubinetto mentre ti insaponi",[0,1,0,1],2]],f:"Scaldare l’acqua richiede energia: meno acqua calda vuol dire meno emissioni e meno acqua consumata.",s:"WWF, risparmio idrico (verifica le cifre aggiornate)"},
+{q:"Ti servono dei vestiti nuovi.",o:[["Molti capi di fast fashion",[0,-2,-1,-1],0],["Scambio o usato con gli amici",[0,1,1,1],2],["Ripari quelli che hai",[0,1,0,1],2]],f:"Produrre abbigliamento richiede molta acqua e crea rifiuti tessili: allungare la vita dei vestiti riduce l’impatto.",s:"Agenzia Europea dell’Ambiente"},
+{q:"Fa freddo in casa.",o:[["Termosifoni a 24° e finestre aperte",[0,0,0,-2],0],["20° e un maglione",[0,0,0,1],2],["Spegni i termosifoni quando esci",[0,0,0,1],1]],f:"Il riscaldamento degli edifici pesa sulle emissioni: abbassare la temperatura riduce consumi e CO₂.",s:"ENEA"},
+{q:"A cena avanza del cibo.",o:[["Lo butti",[0,-1,-1,-1],0],["Lo riusi in una nuova ricetta",[0,1,1,1],2],["La prossima volta porzioni più piccole",[0,0,1,1],1]],f:"Il cibo sprecato ha richiesto terra, acqua ed energia, e in discarica produce gas serra.",s:"FAO / WWF"},
+{q:"Dove vai in vacanza?",o:[["Voli brevi ripetuti",[-1,0,0,-2],0],["In treno",[0,0,0,1],2],["Vicino a casa, in bici",[1,0,1,1],2]],f:"A parità di distanza, il treno emette in genere molta meno CO₂ per passeggero dell’aereo.",s:"Agenzia Europea dell’Ambiente"},
+{q:"Devi consegnare un lavoro in classe.",o:[["Stampi tutto su fogli nuovi",[0,0,-1,0],0],["Usi anche il retro dei fogli",[0,0,1,0],1],["Lavori in digitale quando puoi",[0,0,1,0],1]],f:"La carta viene dagli alberi: riusarla o scegliere carta riciclata aiuta le foreste.",s:"WWF, foreste"}],
+I=[
+{t:"Ondata di calore: le temperature salgono ben oltre la media.",e:[0,-1,0,-1],f:"Il riscaldamento globale rende più frequenti e intense le ondate di calore.",s:"IPCC"},
+{t:"Alluvione: piogge intense gonfiano i fiumi.",e:[0,-1,-1,0],f:"In un clima più caldo l’atmosfera trattiene più vapore e aumentano le piogge estreme.",s:"IPCC"},
+{t:"La classe organizza la pulizia del parco.",e:[0,0,2,0],f:"Le azioni locali contano: spazi verdi puliti proteggono suolo e animali.",s:"WWF Italia"},
+{t:"Nuova pista ciclabile in città!",e:[1,0,0,1],f:"Più bici e meno auto riducono smog e CO₂ in città.",s:"Agenzia Europea dell’Ambiente"},
+{t:"Incendio boschivo vicino alla città.",e:[-1,0,-1,0],f:"Caldo e siccità favoriscono gli incendi, che distruggono habitat e liberano CO₂.",s:"IPCC / WWF"},
+{t:"Pannelli solari sul tetto della scuola.",e:[0,0,0,2],f:"Le energie rinnovabili sono tra le soluzioni chiave per ridurre le emissioni.",s:"Climate Clock, Renewable Energy"}],
+Q=[
+{q:"Qual è il principale gas serra emesso dalle attività umane?",o:["Anidride carbonica (CO₂)","Ossigeno","Elio"],c:0,f:"La CO₂ prodotta bruciando combustibili fossili è la principale causa del riscaldamento globale.",s:"IPCC"},
+{q:"Quale azione riduce più rifiuti?",o:["Riciclare tutto","Evitare l’usa e getta e riusare","Buttare in discarica"],c:1,f:"Nella gerarchia UE prima si previene, poi si riusa, poi si ricicla.",s:"Direttiva UE sui rifiuti"},
+{q:"Secondo il Climate Clock, entro quanto tempo servono azioni coraggiose per uscire dai combustibili fossili?",o:["Circa 3 anni","Circa 30 anni","Circa 300 anni"],c:0,f:"Il sito indica circa 3 anni. Controlla sempre il conto aggiornato sul sito.",s:"climateclock.world"}],
+A=[
+{q:"L’AQI di oggi nella tua città è 160. Cosa fai?",o:["Gioco a pallone a tutta velocità all’aperto","Riduco le attività intense all’aperto","Non cambia nulla"],c:1,f:"Scala AQI: 0–50 buona, 51–100 moderata, 101–150 non salutare per i sensibili, 151–200 non salutare per tutti. Guarda l’aria della tua città su waqi.info o iqair.com.",s:"IQAir / WAQI"},
+{q:"Cosa indica il PM2.5?",o:["Particelle finissime sospese nell’aria","Un tipo di batterio","La temperatura"],c:0,f:"Sono particelle più piccole di 2,5 micrometri: arrivano in profondità nei polmoni.",s:"OMS / IQAir"}];
+const P2=[{q:"Qual è la buona pratica migliore per ridurre la plastica monouso?",o:["Usare una borraccia riutilizzabile","Comprare acqua in bottigliette piccole","Buttare la plastica con l’indifferenziata"],c:0,f:"Evitare il monouso è il primo passo della gerarchia dei rifiuti.",s:"Direttiva UE sui rifiuti"},{q:"Per spostarti in città, quale scelta inquina di meno?",o:["Auto da solo","Bicicletta o a piedi","Scooter a benzina"],c:1,f:"Muoversi a piedi o in bici non emette CO₂ né inquinanti locali.",s:"Agenzia Europea dell’Ambiente"},{q:"Cosa fai prima di buttare un vecchio oggetto?",o:["Vedo se si può riparare o donare","Lo butto subito","Lo lascio in strada"],c:0,f:"Riparare e donare allunga la vita degli oggetti e riduce i rifiuti.",s:"Gerarchia UE dei rifiuti"},{q:"Quando esci da una stanza, cosa è meglio fare?",o:["Lasciare le luci accese","Spegnere luci e dispositivi","Alzare il riscaldamento"],c:1,f:"Spegnere ciò che non serve riduce consumi ed emissioni.",s:"ENEA"},{q:"Come risparmi acqua mentre ti lavi i denti?",o:["Lascio il rubinetto aperto","Chiudo il rubinetto","Uso più acqua calda"],c:1,f:"Chiudere il rubinetto evita di sprecare acqua pulita.",s:"WWF, risparmio idrico"},{q:"Quale frutta ha di solito meno impatto?",o:["Di stagione e locale","Fuori stagione, da molto lontano","Sbucciata in vaschetta di plastica"],c:0,f:"Cibi di stagione e locali richiedono meno energia e trasporto.",s:"FAO / WWF"}];
+let G;
+const sh=a=>[...a].sort(()=>Math.random()-.5),
+M=h=>{$("#m").innerHTML="<div class=c>"+h+"</div>";$("#m").hidden=false;const b=$("#m button");b&&b.focus()},
+rc=i=>i<=6?[1,i+1]:i<=12?[i-5,7]:i<=18?[7,19-i]:[25-i,1];
+function chips(e){return e.map((v,i)=>v?`<span class="ch ${v>0?"u":"d"}">${B[i][1]} ${v>0?"+":""}${v}</span>`:"").join("")}
+function ap(e){e.forEach((v,i)=>G.b[i]=Math.max(0,Math.min(10,G.b[i]+v)))}
+function res(h,e,f,s,g){ap(e);draw();M(`${h}<p>${chips(e)}</p><div class=f>${f}<br><em>Fonte: ${s}</em></div><button onclick=${g||"nx()"}>${g?"Continua":"Avanti"}</button>`)}
+function setup(){M(`<h2>Impronta Verde</h2><p>Le squadre fanno il giro della città. Ogni scelta cambia le barre del <b>Pianeta comune</b> e fa avanzare l’orologio verso la mezzanotte. Si vince insieme: tutte le squadre devono arrivare al traguardo senza che una barra arrivi a zero.</p><p>Se sbagliate un quiz restate fermi. Due errori di fila: saltate un turno, poi c’è una domanda di recupero per avanzare di 2 caselle. Tre risposte giuste di fila: bonus, che potete raddoppiare con una domanda di buone pratiche.</p><p><b>Come volete giocare?</b></p><button onclick=go(1)>🧍 Da solo</button> <button onclick=go(2)>2 squadre</button> <button onclick=go(3)>3 squadre</button> <button onclick=go(4)>4 squadre</button><p class=note>Prototipo: verifica fonti e cifre prima di usarlo in classe.</p>`)}
+function go(n){const nm=["Foglia","Onda","Sole","Vento"],tk=["🍃","🌊","☀️","🌬️"],co=["#3fae5a","#2e86de","#f5a623","#17b3a3"];G={t:[...Array(n)].map((_,i)=>({n:n==1?"Giocatore":"Squadra "+nm[i],k:tk[i],co:co[i],p:0,s:0,sk:0,er:0,rc:0,pv:0,st:0})),c:0,b:[6,6,6,6],log:[],S:sh(S),I:sh(I),Q:sh(Q),A:sh(A),P2:sh(P2)};$("#m").hidden=true;draw()}
+function mins(){return Math.round(2+G.b.reduce((a,b)=>a+b)/4*4.8)}
+function draw(){
+ let h="";for(let i=0;i<24;i++){const[r,c]=rc(i),t=G.t.filter(x=>x.p==i).map(x=>`<i class=pw style="--c:${x.co}">${x.k}</i>`).join("");h+=`<div class=cell data-t=${T[i]} style="grid-area:${r}/${c}"><span aria-hidden=true>${ICO[T[i]]}</span><small>${LAB[T[i]]}</small><span class=tk>${t}</span></div>`}
+ let tk="";for(let i=0;i<12;i++){const a=i*30*Math.PI/180;tk+=`<line x1=${100+80*Math.sin(a)} y1=${100-80*Math.cos(a)} x2=${100+88*Math.sin(a)} y2=${100-88*Math.cos(a)} stroke=currentColor stroke-width=3 />`}
+ const m=mins(),mm=(60-m)*6,hh=330+(60-m)/2;
+ h+=`<div class="clock ${m<=12?"hot":m<=25?"warm":"ok"}"><svg viewBox="0 0 200 200" aria-hidden=true><circle cx=100 cy=100 r=92 fill=none stroke=#e8eef2 stroke-width=11 /><path d="M100 8A92 92 0 0 1 100 192" fill=none stroke=#3fae5a stroke-width=9 /><path d="M100 192A92 92 0 0 1 8 100" fill=none stroke=#f5a623 stroke-width=9 /><path d="M8 100A92 92 0 0 1 100 8" fill=none stroke=#e5483a stroke-width=9 />${tk}<text x=100 y=36 text-anchor=middle font-size=17 font-weight=700 fill=#c23a22>12</text><text x=170 y=106 text-anchor=middle font-size=15 font-weight=700 fill=#12303a>3</text><text x=100 y=172 text-anchor=middle font-size=15 font-weight=700 fill=#12303a>6</text><text x=30 y=106 text-anchor=middle font-size=15 font-weight=700 fill=#12303a>9</text><rect x=64 y=122 width=72 height=26 rx=8 fill=#12303a /><text x=100 y=141 text-anchor=middle font-size=17 font-family=monospace fill=#ff8a75>23:${String(60-m).padStart(2,"0")}</text><text x=100 y=84 text-anchor=middle font-size=24>🌍</text><line class=hd x1=100 y1=100 x2=100 y2=52 stroke=currentColor stroke-width=6 stroke-linecap=round style="transform:rotate(${hh}deg)" /><line class=hd x1=100 y1=100 x2=100 y2=26 stroke=currentColor stroke-width=3 stroke-linecap=round style="transform:rotate(${mm}deg)" /><circle cx=100 cy=100 r=5 fill=currentColor /></svg><div class=big>${m}<small> min</small></div><b>${m<=12?"⚠️ Siamo quasi a mezzanotte!":"alla mezzanotte climatica"}</b><p>Punto di non ritorno: ogni scelta sposta le lancette.</p><p>Orologio reale: <a href="https://www.climateclock.world/" target=_blank rel=noopener>climateclock.world</a></p></div>`;
+ $("#bd").innerHTML=h;
+ const cur=G.t[G.c];
+ $("#pn").innerHTML=`<div class=g1><h2>Pianeta comune</h2><div class=bars>`+B.map((b,i)=>`<div class=br><span>${b[1]} ${b[0]}</span><div class=tr><i class="${G.b[i]<=2?"lo":""}" style="width:${G.b[i]*10}%"></i></div><b>${G.b[i]}/10</b></div>`).join("")+`</div></div><div class=g2><h2>Squadre</h2><div class=tms>`+G.t.map((t,i)=>`<div class="tm ${i==G.c?"on":""}" style="--c:${t.co}"><span>${t.k} ${t.n}</span><span>${t.st?"🔥"+t.st+" ":""}${t.er?"❌ ":""}${t.rc?"🔁 ":""}${t.p>=24?"🏁 ":""}${t.s} pt</span></div>`).join("")+`</div></div><div class=g3><p>Tocca a <b>${cur.k} ${cur.n}</b>. ${G.t.length<2?"Tira il dado e scegli.":"Un componente tira il dado, poi decidete insieme."}</p><div id=d aria-live=polite>${G.d?F[G.d-1]:"🎲"}</div><button id=r onclick=roll()>Tira il dado</button><p class=note>Aria in diretta: <a href="https://waqi.info/it/" target=_blank rel=noopener>WAQI</a> · <a href="https://www.iqair.com/it/air-quality-map" target=_blank rel=noopener>IQAir</a></p></div>`}
+function roll(){const b=$("#r");b.disabled=true;let k=0;const iv=setInterval(()=>{$("#d").textContent=F[Math.floor(Math.random()*6)];if(++k>8){clearInterval(iv);const d=1+Math.floor(Math.random()*6);$("#d").textContent=F[d-1];G.d=d;mv(d)}},70)}
+function mv(d){const t=G.t[G.c];t.pv=t.p;t.p=Math.min(24,t.p+d);draw();if(t.p>=24){t.s+=3;$("#d")&&0;return M(`<h2>${t.k} ${t.n} ha finito il giro!</h2><p>+3 punti.${G.t.length>1?" Il Pianeta però è di tutti: aiutate le altre squadre.":""}</p><button onclick=nx()>Continua</button>`)}setTimeout(()=>cell(T[t.p]),400)}
+function cell(ty){const t=G.t[G.c];
+ if(ty=="s"){const c=G.S.push(G.S.shift())&&G.S[G.S.length-1];G.cur=c;return M(`<h2>🔀 Scelta</h2><p>${c.q}</p>`+c.o.map((o,i)=>`<button class=o onclick=pk(${i})>${o[0]}</button>`).join("")+`<p class=note>Discutete 30 secondi, poi scegliete.</p>`)}
+ if(ty=="i"){const c=G.I.push(G.I.shift())&&G.I[G.I.length-1];return res(`<h2>⚡ Imprevisto</h2><p>${c.t}</p>`,c.e,c.f,c.s)}
+ if(ty=="q"||ty=="a"||ty=="b"){const P=ty=="q"?G.Q:ty=="a"?G.A:G.P2,c=P.push(P.shift())&&P[P.length-1];G.cur=c;return M(`<h2>${ty=="a"?"🌫️ Aria in diretta":ty=="b"?"🌱 Buone pratiche":"❓ Quiz"}</h2><p>${c.q}</p>`+sh(c.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class=o onclick=qz(${i})>${o}</button>`).join(""))}
+ if(ty=="b"){const m=Math.min(...G.b),i=G.b.indexOf(m),e=[0,0,0,0];e[i]=2;t.s+=1;return res(`<h2>🌱 Bonus</h2><p>Un progetto di classe aiuta la barra più in difficoltà: ${B[i][0]}.</p>`,e,"Anche i piccoli gesti collettivi, ripetuti, fanno la differenza.","Educazione civica")}
+ if(ty=="x"){t.sk=1;return res(`<h2>💨 Smog</h2><p>Un giorno di aria pessima: ${t.n} salta il prossimo turno.</p>`,[-1,0,0,0],"Quando l’aria è molto inquinata si consiglia di limitare le attività intense all’aperto.","IQAir / WAQI")}
+ nx()}
+function pk(i){const c=G.cur,o=c.o[i],t=G.t[G.c];t.s+=o[2];G.log.push(`${t.k} ${o[0]}`);res(`<h2>Hai scelto: ${o[0]}</h2>`,o[1],c.f,c.s)}
+function qz(i){const c=G.cur,t=G.t[G.c],ok=i==c.c;let x="";if(G.rec){G.rec=0;t.er=0;if(ok){t.s+=2;t.p=Math.min(23,t.p+2);x=" Recupero riuscito: avanzi di 2 caselle! (+2 punti)"}else x=" Nessuna penalità: riprendi a giocare.";draw();return M(`<h2>${ok?"✅ Recuperato!":"❌ Non proprio"}</h2><p>Risposta: <b>${c.o[c.c]}</b>.${x}</p><div class=f>${c.f}<br><em>Fonte: ${c.s}</em></div><button onclick="$('#m').hidden=true;draw()">Tira il dado</button>`)}
+if(ok){t.s+=2;t.er=0;t.st=(t.st||0)+1}else{t.st=0;t.p=t.pv;t.er++;x=" Torni alla casella di prima.";if(t.er>=2){t.er=0;t.sk=1;t.rc=1;x+=" Due errori di fila: salti un turno, poi c’è la domanda di recupero."}else x+=" Primo errore: attenzione al prossimo."}
+res(`<h2>${ok?"✅ Giusto!":"❌ Non proprio"}</h2><p>Risposta: <b>${c.o[c.c]}</b>${ok?" (+2 punti, +1 Clima). Serie: "+Math.min(t.st,3)+"/3":x}</p>`,ok?[0,0,0,1]:[0,0,0,0],c.f,c.s,ok&&t.st>=3?"bo()":0)}
+function bo(){const t=G.t[G.c];t.st=0;const i=G.b.indexOf(Math.min(...G.b));M(`<h2>🎁 Bonus: tre risposte giuste di fila!</h2><p>${t.k} ${t.n} conquista <b>+2 punti</b> e <b>+1 ${B[i][1]} ${B[i][0]}</b> (la barra più in difficoltà).</p><p>Vuoi <b>raddoppiare</b>? Rispondi a una nuova domanda di buone pratiche: se sbagli, perdi il bonus.</p><button onclick=bk()>💰 Incasso il bonus</button><button class=o onclick=bd()>🎲 Raddoppio!</button>`)}
+function bk(){const i=G.b.indexOf(Math.min(...G.b)),e=[0,0,0,0];e[i]=1;G.t[G.c].s+=2;res("<h2>💰 Bonus incassato</h2>",e,"Le buone abitudini, ripetute nel tempo, fanno la differenza.","Educazione civica")}
+function bd(){const c=G.P2.push(G.P2.shift())&&G.P2[G.P2.length-1];G.cur=c;M(`<h2>🌱 Raddoppia con una buona pratica</h2><p>${c.q}</p>`+sh(c.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class=o onclick=bq(${i})>${o}</button>`).join(""))}
+function bq(i){const c=G.cur,t=G.t[G.c],ok=i==c.c,k=G.b.indexOf(Math.min(...G.b)),e=[0,0,0,0];if(ok){e[k]=2;t.s+=4}res(`<h2>${ok?"✅ Bonus raddoppiato!":"❌ Bonus perso"}</h2><p>Risposta: <b>${c.o[c.c]}</b>${ok?" (+4 punti, +2 "+B[k][0]+")":". Nessuna penalità, ma il bonus svanisce."}</p>`,e,c.f,c.s)}
+function nx(){G.d=0;$("#m").hidden=true;if(G.b.some(v=>v<=0)||G.t.every(t=>t.p>=24))return fin();
+ do{G.c=(G.c+1)%G.t.length}while(G.t[G.c].p>=24);
+ const t=G.t[G.c];if(t.sk){t.sk=0;draw();M(`<h2>${t.k} ${t.n} salta il turno</h2><p>${t.rc?"Due errori di fila: ci si ferma a riflettere. Al prossimo turno c’è la domanda di recupero.":"Lo smog vi ha fermati."}</p><button onclick=nx()>Continua</button>`)}else if(t.rc){t.rc=0;G.rec=1;const c=sh(G.Q.concat(G.A))[0];G.cur=c;draw();M(`<h2>🔁 Domanda di recupero</h2><p>${t.k} ${t.n}: se rispondete bene avanzate di 2 caselle. Se sbagliate, nessuna penalità.</p><p>${c.q}</p>`+sh(c.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class=o onclick=qz(${i})>${o}</button>`).join(""))}else draw()}
+function fin(){const dead=G.b.some(v=>v<=0),m=mins(),ok=!dead&&m>=20;
+ M(`<h2>${dead?"🌋 Il Pianeta non ce l’ha fatta":ok?"🌍 Ce l’avete fatta insieme!":"⏳ Siete arrivati, ma è quasi mezzanotte"}</h2><p>L’orologio segna <b>${m} minuti</b> a mezzanotte. ${dead?"Una barra è arrivata a zero: servono scelte più prudenti.":ok?"Le scelte della classe hanno tenuto lontana la mezzanotte.":"Il Pianeta regge ma è in pericolo: riprovate con scelte più virtuose."}</p><p>`+B.map((b,i)=>`${b[1]} ${G.b[i]}/10`).join(" · ")+`</p><h2>Punteggi</h2>`+[...G.t].sort((a,b)=>b.s-a.s).map(t=>`<div>${t.k} ${t.n}: ${t.s} pt</div>`).join("")+`<h2 style="margin-top:1rem">Scelte fatte</h2><ul>`+G.log.slice(0,10).map(l=>`<li>${l}</li>`).join("")+`</ul><p><b>Impegno:</b> scegliete insieme una sola abitudine da cambiare a scuola questa settimana.</p><button onclick=setup()>Gioca ancora</button>`)}
+G={t:[{n:"",k:"",p:0,s:0,sk:0}],c:0,b:[6,6,6,6]};draw();setup();
+</script></body></html>
